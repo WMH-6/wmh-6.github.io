@@ -52,7 +52,7 @@ h1 em{font-style:normal;color:#ffab94}
 .foot{font-size:12px;margin-top:clamp(20px,4vh,40px);color:#cdaba8}
 .intro[inert] .actions{opacity:.5}
 .device-zone{display:grid;place-items:center;min-width:0;position:relative}
-.device{container-type:inline-size;position:relative;overflow:hidden;isolation:isolate;width:min(100%,clamp(313px,calc((100svh - 84px)*.46),402px));aspect-ratio:402/874;background:#fff;color:var(--ink);border-radius:clamp(34px,3.2vw,48px);box-shadow:0 0 0 7px #0e0c0c,0 0 0 8px #807777,0 0 0 10px #3f3435,0 0 0 11px #dbc1b686,0 30px 70px 10px #06030485;color-scheme:light;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--status:43px;--safe:16px;font-size:var(--body)}
+.device{container-type:inline-size;position:relative;overflow:hidden;isolation:isolate;width:min(100%,clamp(320px,calc((100svh - 84px)*.46),402px));aspect-ratio:402/874;background:#fff;color:var(--ink);border-radius:clamp(34px,3.2vw,48px);box-shadow:0 0 0 7px #0e0c0c,0 0 0 8px #807777,0 0 0 10px #3f3435,0 0 0 11px #dbc1b686,0 30px 70px 10px #06030485;color-scheme:light;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--status:43px;--safe:16px;font-size:var(--body)}
 .status{position:absolute;z-index:3;display:flex;align-items:center;justify-content:space-between;top:0;left:0;right:0;height:var(--status);padding:7px 8.5% 0 11%;font:bold 15px/20px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.3px;pointer-events:none}
 .status svg{width:65px;height:16px}
 .status:before{content:'';width:28%;height:60%;background:#0b0a0b;border-radius:22px;position:absolute;left:36%;top:21%}
@@ -103,7 +103,7 @@ h1 em{font-style:normal;color:#ffab94}
 .sorts{display:grid;grid-template-columns:1fr 1fr 1.6fr 1.12fr 44px;padding:0 0 1px}
 .sorts button{font-size:14px;gap:4px;font-weight:400;color:#39383c;white-space:nowrap;justify-content:center;position:relative}
 .sorts button[aria-pressed=true],.sorts .chosen{color:var(--red);font-weight:600}
-.sorts button[aria-pressed=true]:after{content:'';position:absolute;width:17px;bottom:3px;height:2.5px;border-radius:3px;background:currentColor}
+.sorts button:not(#quick)[aria-pressed=true]:after{content:'';position:absolute;width:17px;bottom:3px;height:2.5px;border-radius:3px;background:currentColor}
 #price-sort svg{width:9px;height:14px;fill:#a4a5aa;stroke:none}
 #price-sort[data-dir=asc] path:first-child,#price-sort[data-dir=desc] path:last-child{fill:var(--red)}
 .deal-icon{width:17px;height:17px;object-fit:contain}
@@ -121,7 +121,19 @@ h1 em{font-style:normal;color:#ffab94}
 .product-list.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .product{position:relative;min-width:0;isolation:isolate}
 .open-card{display:flex;background:#fff;width:100%;height:100%;border-radius:13px;overflow:hidden;text-align:left;box-shadow:0 1px 2px #33110608}
-.grid .open-card{flex-direction:column}
+.grid .product:not(.wide) .open-card{flex-direction:column}
+.grid .wide,.grid .solo{grid-column:1/-1}
+.grid .solo .info{padding:12px 14px 14px;gap:8px}
+.grid .solo .title{font-size:17px}
+.grid .solo .price b{font-size:27px}
+.grid .solo .save{top:6px;right:6px}
+.grid .solo .base{display:inline}
+.end.few{padding:6px 0 12px;font-size:13px}
+.end.few:before,.end.few:after{content:none}
+.end.few button{display:flex;align-items:center;gap:2px}
+.end.few svg{width:14px;height:14px}
+#feed:focus-visible{outline:2px solid #b2222b;outline-offset:-2px}
+@media(pointer:coarse){#feed:focus-visible{outline:none}}
 .photo{display:block;position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1;width:100%;flex:none;background:#f2eeeb}
 .photo>img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:center;user-select:none;pointer-events:none}
 .save{position:absolute;right:2px;top:2px;z-index:1;isolation:isolate;border-radius:50%;color:white}
@@ -146,20 +158,21 @@ h1 em{font-style:normal;color:#ffab94}
 .sales,.shop{font-size:12px;font-weight:400;color:var(--muted);line-height:17px}
 .shop{gap:4px;overflow-wrap:anywhere}
 .shop svg{width:14px;height:14px}
-.list .open-card{align-items:stretch}
-.list .photo{width:40%;min-height:0;aspect-ratio:1}
-.list .info{justify-content:center}
-.list .save{left:0;right:auto}
-.list .info{padding:10px 12px;gap:7px}
-@container(max-width:360px){.list .info{padding:8px 9px;gap:5px}.list .photo{width:41%}}
-.list .tags{margin-top:0}
-.list .meta{justify-content:flex-start;gap:12px;margin-top:auto}
-.end{font-size:12px;color:#656267;text-align:center;padding:18px 0 24px}
+.list .open-card,.wide .open-card{align-items:stretch}
+:is(.list,.wide) .open-card>.photo{width:40%;min-height:0;aspect-ratio:1}
+:is(.list,.wide) .info{justify-content:center}
+:is(.list,.wide) .save{left:0;right:auto}
+:is(.list,.wide) .info{padding:10px 12px;gap:7px}
+@container(max-width:360px){:is(.list,.wide) .info{padding:8px 9px;gap:5px}:is(.list,.wide) .open-card>.photo{width:41%}}
+:is(.list,.wide) .tags{margin-top:0}
+:is(.list,.wide) .meta{justify-content:flex-start;gap:12px;margin-top:auto}
+.end{display:flex;align-items:center;justify-content:center;gap:12px;font-size:12px;color:#68656a;text-align:center;padding:20px 0 24px}
+.end:before,.end:after{content:"";width:28px;height:1px;background:#dcdce0}
 .dock{gap:8px;min-height:60px;flex:none;background:#fff;padding:7px 12px calc(7px + var(--safe) + var(--sb));box-shadow:0 -4px 15px #33151609;position:relative;z-index:1}
 .dock button{justify-content:center;position:relative}
 .dock>button:not(.solid){flex-direction:column;gap:3px;font-size:12px;font-weight:500;min-width:60px}
 .dock button:not(.solid) svg{height:21px;width:21px}
-.dock button>b{position:absolute;top:-2px;right:6px;background:var(--red);color:#fff;font-size:10px;font-weight:650;line-height:16px;min-width:16px;text-align:center;border-radius:9px}
+.dock button>b{position:absolute;top:-2px;right:5px;padding:0 3px;box-shadow:0 0 0 1.5px #fff;background:var(--red);color:#fff;font-size:10px;font-weight:650;line-height:16px;min-width:16px;text-align:center;border-radius:9px}
 .solid,.light{border-radius:24px;font-size:15px;min-height:46px;font-weight:620;padding:0 14px}
 .solid{background:var(--gradient);color:#fff;flex:1}
 .light{background:#f5f4f5;color:#313032}
@@ -172,8 +185,11 @@ h1 em{font-style:normal;color:#ffab94}
 .detail-head>*{pointer-events:auto}
 .detail-head button{position:relative;isolation:isolate}
 .detail-head button:before{inset:5px}
-.detail-head span{flex:1;min-width:0;text-align:center;font-size:16px;font-weight:580;opacity:0}
-.detail-head.scrolled{background:#211819eb;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.detail-head span{flex:1;min-width:0;padding-left:44px;text-align:center;font-size:16px;font-weight:580;opacity:0}
+.detail-head.scrolled{background:#fff;box-shadow:0 1px 0 #0000000f;color:var(--ink)}
+.detail-head.scrolled button:before{background:var(--surface);border:none}
+.device:has(.detail-head.scrolled) .status{color:var(--ink);text-shadow:none}
+#detail-scroll{scroll-padding-top:calc(var(--st) + var(--status) + 56px)}
 .detail-head.scrolled span{opacity:1}
 #detail-scroll{padding-bottom:12px;scroll-padding-top:calc(var(--status) + 54px)}
 .hero{display:block;width:100%;margin:0;padding:0;position:relative;border-radius:0;background:#221916;overflow:hidden}
@@ -186,7 +202,13 @@ h1 em{font-style:normal;color:#ffab94}
 .price-line:last-of-type{font-size:16px;color:var(--red);border-top:1px dashed #eee;padding-top:8px;margin-top:5px}
 @container(max-width:355px){.price-detail{font-size:12px;gap:5px}.price-detail>img{width:21px;height:21px}}
 .copy,.services,.similar,.suggest-compare{background:white;border-radius:16px;position:relative;margin:10px 10px 0;padding:13px 14px}
-.copy{margin:-12px 0 0;padding:13px 16px 15px;border-radius:13px 13px 16px 16px}
+.copy{margin:-12px 0 0;padding:14px 16px 16px;border-radius:16px}
+.suggest-compare .row-copy>span{white-space:nowrap}
+@container (max-width:360px){
+ .suggest-compare{padding-inline:10px}
+ .suggest-compare .row-copy>span{letter-spacing:-.15px}
+ 
+}
 .group-card{padding:0 14px 10px;background:linear-gradient(115deg,#fff,#fff8f6);border-radius:16px;margin:10px 10px 0}
 .group-card .section-title{gap:7px;justify-content:flex-start}
 .group-card .section-title h3{font-size:15px}
@@ -214,7 +236,7 @@ h1 em{font-style:normal;color:#ffab94}
 .suggest-compare{gap:10px;width:calc(100% - 20px);text-align:left}
 .overlap .photo{width:35px;border:2px solid white;border-radius:50%;margin-right:-12px}
 .overlap .photo:last-child{margin-right:0}
-.outline{border:1px solid #ed6a62;border-radius:22px;color:var(--red);font-size:13px;font-weight:560;padding:6px 10px}
+.outline{flex:none;white-space:nowrap;border:1px solid #ed6a62;border-radius:22px;color:var(--red);font-size:13px;font-weight:560;padding:6px 10px}
 .spec{display:flex;align-items:center;gap:16px;justify-content:flex-start;width:100%;font-size:14px}
 .spec svg{width:16px;color:var(--muted);margin-left:auto}
 .spec b{font-size:13px}
@@ -230,30 +252,36 @@ button.text-link{color:var(--red)}
 button.muted:has(svg){display:flex}
 .muted svg{width:17px;height:17px}
 .similar{padding-top:4px}
-.alternatives{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x proximity}
-.alternative{flex:0 0 calc((100% - 20px)/3);font-size:13px;text-align:left;scroll-snap-align:start}
-.alternative .photo{border-radius:9px}
-.alternative>span:nth-child(2){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;margin:7px 0 4px}
+.alternatives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+.alternatives[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.alternative{display:flex;flex-direction:column;gap:8px;font-size:13px;text-align:left}
+.alternative .photo{border-radius:10px}
+.alt-copy{display:grid;gap:4px;font-weight:520;line-height:1.4}
+.alternatives[data-count="1"] .alternative{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}
+.alternatives[data-count="1"] .photo{width:88px}
+.alternative>svg{width:16px;margin-left:auto;color:var(--muted)}
+@container (max-width:350px){.alternatives:not([data-count="3"]) .alt-copy{font-size:12px}}
 .alternative .price b,.search-row .price b,.shopping-row .price b,.suggested .price b{font-size:17px}
 .detail-dock{padding-inline:6px 12px;gap:0}
 .detail-dock>button:not(.solid){min-width:44px;flex:0 0 12%}
-.detail-dock>button>b{right:0}
+.detail-dock>button>b{right:-1px}
 .paybar{flex:1;display:flex;margin-left:6px;gap:0;min-width:0}
 .paybar button{min-height:48px;flex:1.15;display:flex;flex-direction:column;color:white;font-size:13px;font-weight:580;background:var(--gradient);line-height:17px;border-radius:0 28px 28px 0}
 .paybar button:first-child{background:#ffe9e5;color:#bf1b2a;border-radius:28px 0 0 28px;flex:1}
 .paybar strong{font-size:16px;font-variant-numeric:tabular-nums;font-weight:680}
 /* Search */
 .landing{background:white}
-.landing-header{position:relative;background:linear-gradient(125deg,#dcfbf6,#efffde);padding:calc(var(--st) + var(--status) + 3px) 12px 11px;isolation:isolate}
+.landing-header{position:relative;background:linear-gradient(120deg,#dbfaf5,#f4ffef);padding:calc(var(--st) + var(--status) + 3px) 12px 11px;isolation:isolate}
 .leaves{position:absolute;right:0;top:6%;width:48%;height:66%;opacity:.57;z-index:-1}
 .entry-tabs{margin:0 0 6px -12px;gap:4px}
 .entry-tabs button:not(.back){position:relative;font-size:17px;font-weight:520;color:#526764;padding:0 8px}
 .entry-tabs button[aria-pressed=true]{color:#142420;font-weight:680}
 .entry-tabs button[aria-pressed=true]:after{position:absolute;content:'';height:3px;width:20px;background:#182d26;bottom:2px;left:calc(50% - 10px);border-radius:4px}
-#entry:before{background:white;border-radius:10px;inset:2px 0}
+#entry:before{background:white;border-radius:9px;inset:3px 0;box-shadow:0 1px 4px #234a370a,inset 0 0 0 1px #d3e8df}
+#entry label svg{width:18px;height:18px;color:#626667}
 #entry:focus-within:before{box-shadow:inset 0 0 0 1px #72ae9d}
-#entry .submit{padding-right:5px;min-width:59px;color:white}
-#entry .submit:before{width:auto;border-radius:7px;inset:7px 5px 7px 0;background:#d81622}
+#entry .submit{padding-right:4px;min-width:65px;color:white;font-size:15px}
+#entry .submit:before{width:auto;border-radius:5px;inset:7px 4px 7px 0;background:#e51623}
 #explore{padding:8px 16px max(28px,var(--sb))}
 #explore>h3{margin:10px 0 6px}
 #explore .section-title>button.muted:only-of-type{justify-content:flex-end}
@@ -264,16 +292,22 @@ button.muted:has(svg){display:flex}
 .discover-words{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .discover-words button{text-align:left;font-size:14px;display:flex;align-items:center;gap:6px}
 .discover-words small{background:#fff0ec;color:#c6251d;font-size:12px;border-radius:4px;padding:1px 4px}
-.hotlist{border-radius:16px;background:linear-gradient(150deg,#ffebe3,transparent 45%),linear-gradient(#fff6f1,white 90%);padding:8px 12px;margin-top:12px}
+.hotlist{border-radius:16px;background:linear-gradient(140deg,#ffe7db 0%,transparent 38%),linear-gradient(#fff3ee,white 58%);padding:6px 12px 10px;margin-top:12px;box-shadow:inset 0 0 0 1px #f8eee9}
+.hotlist .section-title{margin-bottom:4px}
 .hotlist h3{display:flex;align-items:center;color:#c4131b;gap:6px}
 .hotlist h3 img{width:25px}
-.rank-row{width:100%;gap:10px;padding:6px 0;min-height:60px;font-size:14px;text-align:left}
+.rank-row{width:100%;gap:10px;padding:8px 0;min-height:64px;font-size:14px;text-align:left}
+.rank-row+.rank-row{border-top:1px solid #2d110708}
+.rank-row>svg{width:14px;color:#77717a;margin-left:-6px}
+.rank-row .row-copy{gap:3px}
+.rank-row .row-copy>span{font-size:12px}
+@container(max-width:360px){.rank-row{gap:7px}.rank-row .row-copy{font-size:13px}.rank-row>svg{display:none}}
 .rank-row .photo{width:44px;border-radius:8px}
-.rank-name{flex:1}
-.rank-row .price b{font-size:16px}
+.rank-name{line-height:1.35}
+.rank-row .price b{font-size:17px}
 .rank-row .rank{width:18px;height:21px;color:var(--muted);font-weight:700;font-style:normal}
 .rank-row .r0,.rank-row .r1,.rank-row .r2{background:var(--red);color:white;border-radius:4px;clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%);font-size:13px;padding-bottom:2px}
-.rank-row .r1{background:#af6900}.rank-row .r2{background:#bf4f1e}
+.rank-row .r0{background:linear-gradient(#e83125,#c91321)}.rank-row .r1{background:#bd501c}.rank-row .r2{background:#a96907}
 .search-row,.shopping-row{width:100%;gap:12px;text-align:left;padding:8px 0}
 .search-row .photo,.shopping-row .photo{width:62px;border-radius:10px}
 .row-copy{min-width:0;flex:1;flex-direction:column;gap:5px;align-items:flex-start;font-size:14px}
@@ -294,7 +328,7 @@ button.muted:has(svg){display:flex}
 .suggested .price{justify-content:center}
 /* Sheets */
 .shade{display:flex;align-items:flex-end;background:#13080f6e;z-index:5;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-.sheet{width:100%;max-height:calc(100% - var(--st) - 12px);overflow:hidden;display:flex;flex-direction:column;border-radius:24px 24px 0 0;background:#fff}
+.sheet{width:100%;max-height:calc(100% - var(--st) - max(12px,var(--status)));overflow:hidden;display:flex;flex-direction:column;border-radius:24px 24px 0 0;background:#fff}
 .sheet header{height:48px;justify-content:space-between;flex:none;padding:0 9px 0 18px}
 .sheet h2{font-size:20px;font-weight:650}
 .handle{height:18px;flex:none;touch-action:none;cursor:grab;display:grid;place-items:center}
@@ -307,10 +341,18 @@ button.muted:has(svg){display:flex}
 .preview{padding:12px;border-radius:15px;background:linear-gradient(110deg,#fff4eb,#fff0f0)}
 .preview h3{font-size:14px}
 #match-count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.tiles{display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:10px}
+.tiles{display:flex;gap:8px;margin-top:10px}
 .tile{text-align:center;font-size:12px}
 .tile .photo{border-radius:8px;margin-bottom:4px}
+.tile .photo{transition:filter .15s,opacity .15s}
 .tile.off .photo{filter:grayscale(1);opacity:.26}
+.filter-hint{font-size:13px;color:#aa3126;margin-top:10px;line-height:1.45}
+
+#matches .tile{flex:0 0 calc((100% - 32px)/5)}
+#matches .tile:only-child{display:flex;flex:1;align-items:center;gap:12px;font-size:16px;color:var(--red)}
+#matches .tile:only-child .tile-info{display:grid;text-align:left;gap:5px}
+.tile-info>span{font-size:14px;color:var(--ink);font-weight:540}
+#matches .tile:only-child .photo{width:56px;margin-bottom:0}
 .tile.off b{text-decoration:line-through;color:var(--muted)}
 .options,.sizes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .choice{display:flex;align-items:center;justify-content:center;position:relative;gap:6px;background:var(--surface);border-radius:10px;border:1px solid transparent;min-height:44px}
@@ -329,6 +371,9 @@ button.muted:has(svg){display:flex}
 [aria-pressed=true] .switch:after{transform:translateX(18px)}
 .sheet footer{gap:12px;padding:12px 16px calc(12px + var(--safe) + var(--sb));flex:none;box-shadow:0 -4px 16px #250f1405}
 .sheet footer .light{flex:.5}
+.sheet footer button{white-space:nowrap}
+.sheet footer button:disabled{opacity:1;color:#876365;background:#f3e5e5}
+.sheet[data-page=sku] footer .light,.sheet[data-page=group] footer .light{flex:1}
 .sheet footer .light:only-child{flex:1}
 .sheet footer>strong{padding:0 8px;font-size:16px;color:var(--red)}
 .record>.search-row{flex:1}
@@ -339,6 +384,8 @@ button.muted:has(svg){display:flex}
 [aria-pressed=true] .circlecheck{background:var(--red);border-color:var(--red)}
 [aria-pressed=true] .circlecheck svg{opacity:1;color:white;stroke-width:2.5}
 .compare-tip,.guide-note{font-size:13px;color:var(--muted);line-height:1.7;margin:6px 0 12px}
+.outside-label{font-size:13px;color:var(--muted);padding:14px 0 10px;border-top:1px solid #efedef;margin-top:6px}
+.warning{color:var(--red)}
 .difference{padding:10px;background:linear-gradient(120deg,#ffede1,#fff5f1);border-radius:12px;gap:5px;margin-bottom:16px;font-size:13px}
 .difference img{width:26px}
 .difference strong{font-size:19px;white-space:nowrap;color:var(--red)}
@@ -346,6 +393,9 @@ button.muted:has(svg){display:flex}
 .pair-item{text-align:left;display:flex;flex-direction:column;gap:8px;padding-bottom:12px;font-size:14px}
 .pair-item .photo{border-radius:11px}
 .pair-item .price{margin-top:auto}
+.pair-item>b{font-weight:580}
+.lower-label{position:absolute;left:0;bottom:0;padding:4px 8px;background:#ca1425;color:#fff;font-size:12px;line-height:16px;border-top-right-radius:10px}
+@container(max-width:350px){.pair-item>b{font-size:13px}.difference{gap:4px;padding:8px}.difference img{width:20px}}
 .facts{font-size:13px;gap:4px;min-height:43px;border-radius:7px;padding:6px}
 .facts:nth-child(odd){background:#f6f6f7}
 .facts>span{flex:1;text-align:center;overflow-wrap:anywhere}
@@ -360,6 +410,16 @@ button.muted:has(svg){display:flex}
 .zoom-image[aria-pressed=true]{cursor:zoom-out}
 .zoom-image .photo{transition:transform .25s var(--out)}
 .sizes{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.sku-title,.sku-recap,.cart-tools{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.sku-title{margin:12px 0;font-size:13px;color:var(--muted)}
+.sku-title h3{color:var(--ink);font-size:15px}
+.sku-title .warning{color:var(--red);font-weight:580}
+.sku-recap{font-size:12px;color:var(--muted);line-height:24px;margin:12px 0 2px;padding-top:12px;border-top:1px solid #edecef}
+.subtotal{font-size:16px;color:var(--red);font-weight:650}
+.cart-line+.cart-line{margin-top:12px;padding-top:6px;border-top:1px solid #efeff2}
+.cart-tools{margin-left:74px;color:var(--ink);font-size:14px}
+.cart-tools>span{font-size:13px;color:var(--muted)}
+.edit-cart{display:block;margin-left:auto}
 .quantity{gap:4px}
 .quantity button{background:var(--surface);font-size:19px;border-radius:9px}
 .quantity b{width:34px;text-align:center}
@@ -367,7 +427,20 @@ button.muted:has(svg){display:flex}
 .notice{z-index:9;position:absolute;bottom:calc(96px + var(--sb));left:50%;transform:translateX(-50%);background:#21191af0;max-width:94%;width:max-content;gap:6px;padding:10px 16px;border-radius:28px;color:white;font-size:13px;line-height:20px;pointer-events:none}
 .notice svg{width:16px;stroke:#ffb298}
 @media(hover:hover){.cta:hover{background:#ffc2ad;transform:translateY(-2px)}.again:hover{color:#fff}.open-card:hover{box-shadow:0 1px 10px #410c080b,0 0 0 1px #efa397}.choice:hover{border-color:#f7b2a6}.solid:hover,.submit:hover,.paybar button:hover{filter:brightness(1.07)}}
-@media(min-width:761px) and (max-height:755px){.layout{padding:22px 0}.device{width:min(100%,clamp(304px,calc((100svh - 52px)*.46),350px))}.step{min-height:42px}#steps{margin:18px 0}.foot{margin-top:22px}}
+@media(min-width:761px) and (max-height:755px){.layout{padding:22px 0}.device{width:min(100%,clamp(320px,calc((100svh - 52px)*.46),350px))}.step{min-height:42px}#steps{margin:18px 0}.foot{margin-top:22px}}
+@media(min-width:761px) and (max-width:880px){
+ .layout{width:90vw;gap:4%;grid-template-columns:1fr 320px}
+ .eyebrow{gap:8px;letter-spacing:.02em}
+}
+@media(min-width:761px) and (max-height:755px){
+ .device{max-height:calc(100svh - 52px)}
+ .layout{padding-block:24px}
+}
+@media(min-width:951px) and (max-height:585px){
+ .step{min-height:36px}.foot{margin-top:14px}
+ .intro h1{margin:16px 0 10px}
+ .eyebrow{font-size:13px}
+}
 @media(max-width:760px),(max-width:950px) and (orientation:landscape) and (max-height:530px){
  .stage,.layout,.device-zone{display:block;width:100%;height:100vh;height:100dvh;min-height:0;padding:0}
  .stage{background:var(--surface)}.intro,.ambient,.status,.safe{display:none}
@@ -375,6 +448,7 @@ button.muted:has(svg){display:flex}
 }
 @container(max-width:387px){.benefits span:nth-child(3):not(:last-child){display:none}}
 @container (max-width:362px){
+ .benefits{gap:4px}.benefits span{padding-inline:5px}
  .title{font-size:14px}.info{padding:8px;gap:5px}.price b{font-size:21px}.sales{font-size:12px}.tags{gap:4px}
  .sorts button{font-size:13px;gap:3px}.sorts img{width:16px;height:16px}
  .finder label{padding-left:10px;gap:5px}.finder input{font-size:14px}.finder input::placeholder{font-size:13px}
@@ -512,7 +586,7 @@ const id=k=>document.getElementById(k);
 const phone=id('phone'),feed=id('feed'),sheet=document.querySelector('.sheet');
 const extra={
  oldorer:['涡轮 Lite 复古德训鞋','电子光银','银色','复古 运动 浅色 白鞋 银色 OLDORDER 涡轮Lite',0,0,'3000+'],
- cats:['黑色系带运动德训鞋','经典黑','黑色','黑鞋 运动 系带 足球鞋 黑色足球鞋',369,5643],
+ cats:['黑色系带运动德训鞋','经典黑','黑色','黑鞋 运动 系带 足球鞋 黑色足球鞋',359,5643],
  silver:['涡轮水银月球德训鞋','银黑拼色','银色','水银 黑色 银色 休闲 运动',479,6693],
  pinks:['复古百搭低帮球鞋','复古黑','黑色','黑鞋 潮流 休闲 低帮',428,6583],
  walk:['漫步系列丝绸休闲鞋','米白色','白色','白鞋 德训 通勤 男鞋 休闲',528,7600]
@@ -523,10 +597,11 @@ const products=Object.entries(extra).map(([key,[name,color,tone,keywords,base,li
 });
 const byKey=k=>products.find(p=>p.id===k);
 const saved=new Set(),visited=new Set();
-let terms=['鞋子','德训鞋','涡轮 Lite','黑色','复古','低帮球鞋','猫与沙发'];
+const defaultTerms=['鞋子','德训鞋','涡轮 Lite','黑色','复古','低帮球鞋','猫与沙发'];
+let terms=defaultTerms.slice();
 let brandMode=false,shuffled=0,ranking='all',picked=[],lastPair=[],draft=null,busy=false,afterBack=null,action,scrollTimer,noticeTimer,restoreFocus;
 const filters=()=>({cap:0,subsidy:false,tone:''});
-const initial=()=>({demo:'pdd-shoes-v3',page:'results',word:'鞋子',order:'default',...filters(),offset:0,view:'grid',focusKey:null,returned:false,product:null,sheet:null});
+const initial=()=>({demo:'pdd-shoes-v3',page:'results',word:'鞋子',brandOnly:false,order:'default',...filters(),offset:0,view:'grid',focusKey:null,returned:false,product:null,sheet:null});
 let state=history.state?.demo==='pdd-shoes-v3'?history.state:initial();
 const clean=s=>String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,'').replace(/^[¥￥]/,'');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -536,8 +611,12 @@ function matches(s) {
  const word=clean(s.word);
  const rows=products.filter(p=>{
   if((s.cap&&p.price>s.cap)||(s.subsidy&&!p.discount)||(s.tone&&!(p.tone===s.tone||p.color.includes(s.tone[0]))))return false;
+  if(s.brandOnly)return clean(p.brand).includes(word);
   const index=clean([p.name,p.title,p.brand,p.keywords,p.color,p.tone,p.note,p.price,'鞋子'].join(' '));
-  return index.includes(word)||s.word.trim().split(/\s+/).every(w=>index.includes(clean(w)));
+  return index.includes(word)||s.word.trim().split(/\s+/).every(w=>{
+   const term=clean(w),stem=term.replace(/鞋子?$/,'');
+   return index.includes(term)||(stem&&stem!==term&&index.includes(stem));
+  });
  });
  if(s.order!=='default')rows.sort((a,b)=>s.order==='asc'?a.price-b.price:b.price-a.price);
  return rows;
@@ -613,11 +692,11 @@ function updateFavs(){
 function toggleFav(key){
  if(saved.has(key))saved.delete(key);else saved.add(key);
  updateFavs();notify(saved.has(key)?'已加入收藏':'已取消收藏');
- const n=document.querySelector('[data-save="'+key+'"] svg');
+ const n=document.querySelector('.panel:not([hidden]) [data-save="'+key+'"] svg');
  motion(n,[{transform:'scale(.8)'},{transform:'scale(1.24)'},{transform:'scale(1)'}],260);
 }
-function card(p,mini=false){
- const wrap=element('article','product'+(mini?' compact':'')),b=btn('open-card',undefined,()=>openProduct(p.id));
+function card(p){
+ const wrap=element('article','product'),b=btn('open-card',undefined,()=>openProduct(p.id));
  b.dataset.product=p.id;
  const pic=photo(p),info=element('span','info'),meta=element('span','meta'),tags=element('span','tags'),shop=element('span','shop');
  const last=state.focusKey===p.id&&state.returned;
@@ -645,9 +724,9 @@ function emptyState(){
  let text='换个关键词试试，或看看下面这些鞋。',label='查看全部鞋子',fn=()=>startSearch('鞋子');
  if(all.length){
   if(state.cap&&closest){
-   const next=[300,450,500].find(c=>closest.price<=c);
+   const next=[300,450].find(c=>closest.price<=c);
    text='符合其他条件的鞋，最低拼单价为 ¥'+closest.price+'。';
-   label='改为 '+priceName(next);fn=()=>apply({cap:next});
+   label=next?'改为 '+priceName(next):'取消价格限制';fn=()=>apply({cap:next||0});
   }else{text='换个颜色或取消补贴限制，再看看其他款式。';label='清除筛选';fn=resetFilters}
  }
  el.append(element('p','',text),btn('solid primary',label,fn));
@@ -656,7 +735,7 @@ function emptyState(){
  const row=element('div','suggested');
  const picks=closest?matches({...state,cap:0,order:'asc'}):all.length?all:products;
  for(const p of picks.slice(0,3)){
-  const b=btn('',undefined,()=>{startSearch(p.name);openProduct(p.id)});
+  const b=btn('',undefined,()=>openProduct(p.id));
   b.append(photo(p),price(p));row.append(b);
  }
  rec.append(row);el.append(rec);return el;
@@ -679,7 +758,16 @@ function drawCards(reason){
  id('view-mode').setAttribute('aria-label',state.view==='grid'?'切换为单列':'切换为双列');
  const list=element('div','product-list '+state.view);
  list.append(...rows.map(p=>card(p)));
- feed.replaceChildren(...(rows.length?[list,element('p','end','已展示全部 '+rows.length+' 件商品')]:[emptyState()]));
+ if(state.view==='grid'&&rows.length%2)list.lastElementChild.classList.add(rows.length===1?'solo':'wide');
+ const footer=element('div','end');
+ if(rows.length===1||rows.length===2){
+  const resetWord=()=>startSearch('鞋子');
+  const resetLabel=active(state)?'清除筛选':'查看全部鞋款';
+  const more=btn('text-link',resetLabel,active(state)?resetFilters:resetWord);more.append(icon('chevron'));
+  footer.classList.add('few');
+  footer.append(element('span','','共找到 '+rows.length+' 件商品'),more);
+ }else footer.textContent='已展示全部 '+rows.length+' 件商品';
+ feed.replaceChildren(...(rows.length?[list,footer]:[emptyState()]));
  updateFavs();feed.scrollTop=state.offset;
  if(['filter','sort','search','view'].includes(reason)){
   Array.from(list.children).forEach((el,i)=>motion(el,[{opacity:.45,transform:'translateY(9px)'},{opacity:1,transform:'none'}],215,i*28));
@@ -728,7 +816,7 @@ function drawDetail(){
  const possible=suggestion.length?suggestion:products.filter(q=>q.id!==p.id);
  const tiles=element('span','overlap');
  possible.slice(0,3).forEach(q=>tiles.append(photo(q)));
- const intro=element('span','row-copy');intro.append(element('b','','和其他鞋款比一比'),element('span','',possible.length+' 款可选 · 查看拼单价和优惠'));
+ const intro=element('span','row-copy');intro.append(element('b','','对比价格和优惠'),element('span','','另有 '+possible.length+' 款可选'));
  cta.append(tiles,intro,element('span','outline','去对比'));
  const single=id('single'),group=id('group');
  single.replaceChildren();group.replaceChildren();
@@ -741,9 +829,15 @@ function drawDetail(){
  let others=matches(state).filter(q=>q.id!==p.id);
  if(!others.length){others=products.filter(q=>q.id!==p.id);head.firstChild.textContent='其他推荐'}
  const alternatives=element('div','alternatives');
+ alternatives.dataset.count=others.length;
+ const shortName={oldorer:'涡轮 Lite',cats:'黑色系带鞋',silver:'水银月球鞋',pinks:'复古低帮鞋',walk:'漫步休闲鞋'};
  others.forEach(q=>{
-  const b=btn('alternative',undefined,()=>openProduct(q.id));
-  b.append(photo(q),element('span','',q.name),price(q));alternatives.append(b);
+  const b=btn('alternative',undefined,()=>openProduct(q.id),q.name+'，拼单价 '+q.price+' 元');
+  const copy=element('span','alt-copy');
+  copy.append(element('span','',others.length===3?shortName[q.id]:q.name),price(q));
+  b.append(photo(q),copy);
+  if(others.length===1)b.append(icon('chevron'));
+  alternatives.append(b);
  });
  more.append(alternatives);
  scroll.replaceChildren(hero,wrap,...(p.id==='oldorer'?[groupCard]:[]),cta,service,more);scroll.scrollTop=0;
@@ -754,6 +848,7 @@ function drawDetail(){
 id('detail-scroll').onscroll=()=>document.querySelector('.detail-head').classList.toggle('scrolled',id('detail-scroll').scrollTop>74);
 function drawLanding(){
  const el=id('explore'),v=id('entry-query').value.trim();
+ if(v||brandMode)el.scrollTop=0;
  id('entry-clear').hidden=!v;
  id('entry-query').placeholder=brandMode?'输入品牌名称':'搜鞋名或品牌';
  pressed(id('by-brand'),brandMode);pressed(id('all-search'),!brandMode);
@@ -762,7 +857,7 @@ function drawLanding(){
   const list=brandMode?products.filter(p=>clean(p.brand).includes(clean(v))):matches({...initial(),word:v});
   el.append(element('h3','',brandMode?'品牌直达':'匹配商品'));
   list.forEach(p=>{
-   const row=btn('search-row',undefined,()=>leaveLanding(brandMode?p.brand:p.name));
+   const row=btn('search-row',undefined,()=>leaveLanding(brandMode?p.brand:p.name,brandMode));
    const copy=element('span','row-copy');
    copy.append(element('b','',brandMode?p.brand:p.name),element('span','',brandMode?p.name:p.brand));
    row.append(photo(p),copy,price(p),icon('chevron'));el.append(row);
@@ -792,7 +887,9 @@ function drawLanding(){
  const items=ranking==='all'?products:[...products].sort((a,b)=>a.price-b.price);
  items.forEach((p,i)=>{
   const row=btn('rank-row',undefined,()=>leaveLanding(p.name));
-  row.append(element('i','rank r'+i,i+1),photo(p),element('span','rank-name',p.name),price(p));hot.append(row);
+  const info=element('span','row-copy');
+  info.append(element('b','rank-name',p.name),element('span','',p.brand));
+  row.append(element('i','rank r'+i,i+1),photo(p),info,price(p),icon('chevron'));hot.append(row);
  });
  el.append(hot);
 }
@@ -803,13 +900,21 @@ function showOptions(){
  for(const b of id('options').children)pressed(b,+b.value===draft.cap);
  for(const b of id('tones').children)pressed(b,b.value===draft.tone);
  pressed(id('subsidy'),draft.subsidy);
- id('matches').replaceChildren(...all.map(p=>{
-  const tile=element('span','tile'+(list.includes(p)?'':' off'));
-  tile.append(photo(p),element('b','','¥'+p.price));return tile;
- }));
+ const tiles=id('matches');
+ if(!tiles.childElementCount)for(const p of all){
+  const tile=element('span','tile');
+  tile.append(photo(p));
+  const info=element('span','tile-info');
+  if(all.length===1)info.append(element('span','',p.name));
+  info.append(element('b','','¥'+p.price));tile.append(info);tiles.append(tile);
+ }
+ all.forEach((p,i)=>tiles.children[i].classList.toggle('off',!list.includes(p)));
+ const hint=id('filter-hint');
+ hint.hidden=!!list.length;
+ if(!list.length)hint.textContent=all.length?'暂无匹配，试试放宽价格或颜色条件。':'当前关键词没有匹配的鞋款，请先换个词。';
  id('matches').hidden=!all.length;
- id('match-count').textContent=all.length?list.length+' / '+all.length+' 件':'请更换搜索词';
- id('confirm').textContent=list.length?'查看 '+list.length+' 件商品':'查看结果（0 件）';
+ id('match-count').textContent=all.length?list.length+' / '+all.length+' 件':'0 件';
+ id('confirm').textContent=list.length?'查看 '+list.length+' 件商品':'查看其他推荐';
 }
 function filterPanel(){
  draft={cap:state.cap,subsidy:state.subsidy,tone:state.tone};
@@ -827,6 +932,7 @@ function filterPanel(){
  subsidy.append(paint(assets.icons.discount),document.createTextNode('只看官方补贴'),element('span','switch'));
  const clear=btn('light','重置',()=>{draft=filters();showOptions()}),ok=btn('solid','查看商品',()=>{const patch={...draft};dismiss(()=>apply(patch))});
  clear.id='clear-draft';ok.id='confirm';ok.setAttribute('aria-live','polite');
+ const hint=element('p','filter-hint');hint.id='filter-hint';hint.setAttribute('role','status');preview.append(hint);
  sheetBody.append(preview,element('h3','','拼单价'),options,element('h3','','颜色'),colors,subsidy);
  sheetFoot.append(clear,ok);showOptions();
 }
@@ -849,20 +955,25 @@ function recordsPanel(kind){
  if(set.size>=2)sheetFoot.append(btn('solid','选款对比',()=>{picked=[...set].reverse().slice(0,2);setSheet('choose')}));
 }
 function choosePanel(){
- const tip=element('div','compare-tip');tip.id='select-tip';sheetBody.append(tip);
+ const tip=element('div','compare-tip');tip.id='select-tip';tip.setAttribute('role','status');sheetBody.append(tip);
  const confirm=btn('solid','开始对比',()=>{lastPair=picked.slice();setSheet('compare')});
  confirm.id='start-compare';
  function sync(){
-  tip.textContent=picked.length===2?'已选 2 款，取消一款即可更换':'再选 '+(2-picked.length)+' 款，看看价格和优惠差异';
+  tip.classList.remove('warning');
+  tip.textContent=picked.length===2?'已选 2 款，可取消任意一款进行更换':picked.length?'再选一款，比较价格和优惠':'选择两款鞋，比较价格和优惠';
   confirm.disabled=picked.length!==2;confirm.textContent='开始对比（'+picked.length+'/2）';
   sheetBody.querySelectorAll('.pick').forEach(n=>pressed(n,picked.includes(n.dataset.key)));
  }
- const order=[...matches(state),...products.filter(p=>!matches(state).includes(p))];
+ const results=matches(state),order=[...results,...products.filter(p=>!results.includes(p))];
  for(const p of order){
+  if(!results.includes(p)&&p===order[results.length])sheetBody.append(element('div','outside-label','当前结果以外的鞋款'));
   const row=btn('search-row pick',undefined,()=>{
    if(picked.includes(p.id))picked=picked.filter(k=>k!==p.id);
    else if(picked.length<2)picked.push(p.id);
-   else{notify('请先取消一款，再添加新的鞋');return}
+   else{
+    tip.textContent='已选满两款，请先取消其中一款';tip.classList.add('warning');
+    sheetBody.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});announce(tip.textContent);return;
+   }
    sync();
   });
   row.dataset.key=p.id;
@@ -879,7 +990,9 @@ function comparePanel(){
  const grid=element('div','pair');
  for(const p of pair){
   const b=btn('pair-item',undefined,()=>dismiss(()=>openProduct(p.id)));
-  b.append(photo(p),element('b','',p.name),price(p));grid.append(b);
+  const image=photo(p);
+  if(p===pair[low])image.append(element('span','lower-label','价格更低'));
+  b.append(image,element('b','',p.name),price(p));grid.append(b);
  }
  sheetBody.append(message,grid);
  for(const [name,display] of [['优惠',summary],['颜色',p=>p.color],['品牌',p=>p.brand],['拼单',p=>'已拼 '+p.sold]]){
@@ -900,7 +1013,7 @@ function setSheet(which){
  if(which==='breakdown'){
   const p=byKey(state.product),special=p.id==='oldorer';
   sheetBody.append(shoppingRow(p,p.color,p.price));
-  const lines=special?[['单买价','¥312'],['拼单优惠','−¥'+(312-p.price)]]:[['页面划线价','¥'+p.base],['已含官方补贴','¥'+p.discount]];
+  const lines=special?[['单买价','¥312'],['拼单优惠','−¥'+(312-p.price)]]:[['页面划线价','¥'+p.base],['官方补贴','−¥'+p.discount]];
   for(const [key,value] of [...lines,['拼单价','¥'+p.price]]){
    const line=element('div','price-line');line.append(element('span','',key),element('strong','',value));sheetBody.append(line);
   }
@@ -967,12 +1080,12 @@ function apply(opts,trigger=id('filter-open')){
  render(same?'':'filter');focusOn(trigger);
 }
 function syncQuery(){id('clear-query').hidden=!id('query').value}
-function startSearch(text){
+function startSearch(text,brandOnly=false){
  const word=text.trim()||'鞋子';terms=[word,...terms.filter(t=>t!==word)].slice(0,8);
- change({...initial(),view:state.view,word});render('search');focusOn(id('filter-open'));
+ change({...initial(),view:state.view,word,brandOnly:brandOnly&&!!text.trim()});render('search');focusOn(feed);
 }
-function leaveLanding(word){
- if(busy)return;id('entry-query').blur();afterBack=()=>startSearch(word);goBack();
+function leaveLanding(word,brandOnly=false){
+ if(busy)return;id('entry-query').blur();afterBack=()=>startSearch(word,brandOnly);goBack();
 }
 function openLanding(){
  if(busy||state.sheet)return;
@@ -1005,12 +1118,13 @@ function reset(){
  if(busy)return;
  if(state.sheet){dismiss(reset);return}
  if(state.page!=='results'){afterBack=reset;goBack();return}
- saved.clear();visited.clear();bag.clear();sizeOf.clear();updateCart();lastPair=[];picked=[];
+ saved.clear();visited.clear();bag.clear();sizeOf.clear();updateCart();lastPair=[];picked=[];checkout=[];
+ terms=defaultTerms.slice();ranking='all';shuffled=0;brandMode=false;
  change(initial());render('search');
 }
 
 const sizeOf=new Map(),bag=new Map();
-let checkout=[];
+let checkout=[],fromCart=false;
 function startComparison(key){
  picked=key?[key]:lastPair.slice();
  openSheet('choose');
@@ -1030,31 +1144,68 @@ function updateCart(){
  const n=Array.from(bag.values()).reduce((a,x)=>a+x.qty,0),badge=id('cart-open').querySelector('b');
  badge.hidden=!n;badge.textContent=n;
 }
+function stepper(value,changeQty,label=''){
+ const box=element('div','quantity');
+ const less=btn('','−',()=>adjust(-1),'减少数量'+label);
+ const more=btn('','+',()=>adjust(1),'增加数量'+label);
+ const count=element('b','');count.setAttribute('aria-live','polite');
+ box.append(less,count,more);
+ function update(){
+  count.textContent=value;
+  less.disabled=value===1;more.disabled=value===9;
+ }
+ function adjust(delta){
+  value=Math.max(1,Math.min(9,value+delta));update();changeQty(value);
+ }
+ update();return box;
+}
 function skuPanel(which){
  const p=byKey(state.product),amount=which==='single'?312:p.price;
- const sizes=element('div','sizes'),count=element('div','quantity');
+ const sizes=element('div','sizes');
+ const heading=element('div','sku-title'),hint=element('span','');
+ heading.append(element('h3','','尺码'),hint);
+ hint.id='size-hint';hint.setAttribute('aria-live','polite');
+ sizes.setAttribute('role','group');sizes.setAttribute('aria-label','选择尺码');sizes.setAttribute('aria-describedby',hint.id);
+ const item=shoppingRow(p,'',amount),desc=item.querySelector('.row-copy>span');
+ const line=element('div','section-title'),subtotal=element('strong','subtotal');
+ subtotal.setAttribute('aria-live','polite');
  let qty=1,chosen=sizeOf.get(p.id);
  function sync(){
   for(const b of sizes.children)pressed(b,b.value===chosen);
   if(chosen)sizeOf.set(p.id,chosen);
-  count.querySelector('b').textContent=qty;count.firstChild.disabled=qty===1;count.lastChild.disabled=qty===9;
+  desc.textContent=p.color+' · '+(which==='single'?'单买价':'拼单价');
+  hint.textContent=chosen?'已选 '+chosen+' 码':'请选择尺码';
+  hint.classList.remove('warning');sizes.removeAttribute('aria-invalid');
+  subtotal.textContent='小计 ¥'+amount*qty;
+ }
+ function validate(){
+  if(chosen)return true;
+  hint.classList.add('warning');hint.textContent='请先选一个尺码';
+  sizes.setAttribute('aria-invalid','true');
+  heading.scrollIntoView({block:'nearest'});focusOn(sizes.firstChild);
+  return false;
  }
  for(let n=36;n<=44;n++){
-  const b=btn('choice',String(n),()=>{chosen=b.value;sync()});b.value=n;sizes.append(b);
+  const b=btn('choice',String(n),()=>{chosen=b.value;sync()},n+' 码');
+  b.value=n;sizes.append(b);
  }
- count.append(btn('','−',()=>{qty=Math.max(1,qty-1);sync()},'减少数量'),element('b','','1'),btn('','+',()=>{qty=Math.min(9,qty+1);sync()},'增加数量'));
- const line=element('div','section-title');line.append(element('h3','','数量'),count);
- sheetBody.append(shoppingRow(p,p.color+' · '+(which==='single'?'单买价':'拼单价'),amount),element('h3','','尺码（示例）'),sizes,line,element('p','guide-note','仅供体验，不会生成真实订单或扣款。'));
- const add=btn('light','加入购物车',()=>{
-  if(!chosen)return notify('请先选择尺码');
-  const k=p.id+'-'+chosen;
-  bag.set(k,{p,size:chosen,qty:qty+(bag.get(k)?.qty||0),price:p.price});updateCart();setSheet('cart');
+ line.append(element('h3','','数量'),stepper(1,v=>{qty=v;subtotal.textContent='小计 ¥'+amount*qty}));
+ const recap=element('div','sku-recap');
+ recap.append(element('span','','仅供体验，不会扣款'),subtotal);
+ sheetBody.append(item,heading,sizes,line,recap);
+ const add=btn(which==='sku'?'solid':'light','加入购物车',()=>{
+  if(!validate())return;
+  const k=p.id+'-'+chosen,updated=qty+(bag.get(k)?.qty||0);
+  if(updated>9){hint.textContent='该尺码已加购 '+bag.get(k).qty+' 双，最多 9 双';hint.classList.add('warning');heading.scrollIntoView({block:'nearest'});return}
+  bag.set(k,{p,size:chosen,qty:updated,price:p.price});updateCart();setSheet('cart');
  });
- const confirm=btn('solid',which==='single'?'预览单买订单':'预览拼单',()=>{
-  if(!chosen)return notify('请先选择尺码');
-  checkout=[{p,qty,size:chosen,price:amount}];setSheet('preview');
+ const confirm=btn(which==='sku'?'light':'solid',which==='single'?'预览单买订单':'预览拼单',()=>{
+  if(!validate())return;
+  fromCart=false;checkout=[{p,qty,size:chosen,price:amount}];setSheet('preview');
  });
- if(which!=='single'&&which!=='join')sheetFoot.append(add);sheetFoot.append(confirm);sync();
+ if(which==='sku')sheetFoot.append(confirm,add);
+ else{if(which==='group')sheetFoot.append(add);sheetFoot.append(confirm)}
+ sync();
 }
 function total(rows){return rows.reduce((sum,x)=>sum+x.price*x.qty,0)}
 function cartPanel(){
@@ -1063,14 +1214,26 @@ function cartPanel(){
   const box=element('div','no-record');box.append(paint(assets.icons.bag),element('h3','','购物车还是空的'),element('p','','选择尺码后，可以把喜欢的鞋加入购物车。'));sheetBody.append(box);
   sheetFoot.append(btn('solid','选择尺码',()=>setSheet('sku')));return;
  }
+ const sum=element('strong','','合计 ¥'+total(list));sum.setAttribute('aria-live','polite');
  for(const [k,item] of bag.entries()){
-  const row=shoppingRow(item.p,item.p.color+' · '+item.size+' 码 × '+item.qty,item.price*item.qty);
-  row.append(glyphBtn('muted','trash',()=>{bag.delete(k);updateCart();setSheet('cart')},'删除'+item.p.name));sheetBody.append(row);
+  const line=element('div','cart-line');
+  const row=shoppingRow(item.p,item.p.color+' · '+item.size+' 码',item.price);
+  const controls=element('div','cart-tools');
+  const label=item.p.name+' '+item.size+' 码';
+  const remove=glyphBtn('muted','trash',()=>{
+    const offset=sheetBody.scrollTop;bag.delete(k);updateCart();setSheet('cart');sheetBody.scrollTop=offset;
+  },'删除'+label);
+  const quantity=stepper(item.qty,v=>{item.qty=v;sum.textContent='合计 ¥'+total(list);updateCart()},label);
+  controls.append(element('span','','数量'),quantity);
+  row.append(remove);line.append(row,controls);sheetBody.append(line);
  }
- sheetFoot.append(element('strong','','合计 ¥'+total(list)),btn('solid','预览订单',()=>{checkout=list;setSheet('preview')}));
+ sheetFoot.append(sum,btn('solid','预览订单',()=>{fromCart=true;checkout=list.map(item=>({...item}));setSheet('preview')}));
 }
 function orderPanel(){
  for(const row of checkout)sheetBody.append(shoppingRow(row.p,row.p.color+' · '+row.size+' 码 × '+row.qty,row.price*row.qty));
+ if(fromCart&&bag.size){
+  sheetBody.append(btn('text-link edit-cart','返回购物车修改',()=>setSheet('cart')));
+ }
  sheetBody.append(element('p','guide-note','这里是订单预览，未提交订单，也不会扣款。'));
  sheetFoot.append(element('strong','','合计 ¥'+total(checkout)),btn('solid','返回详情',()=>dismiss()));
 }
@@ -1139,7 +1302,7 @@ id('query').oninput=syncQuery;
 id('clear-query').onmousedown=e=>{if(e.button===0)e.preventDefault()};
 id('clear-query').onclick=()=>{id('query').value='';syncQuery();id('query').focus()};
 id('search').onsubmit=e=>{e.preventDefault();e.submitter?.blur();id('query').blur();startSearch(id('query').value)};
-id('entry').onsubmit=e=>{e.preventDefault();leaveLanding(id('entry-query').value)};
+id('entry').onsubmit=e=>{e.preventDefault();leaveLanding(id('entry-query').value,brandMode)};
 id('entry-query').oninput=drawLanding;
 id('entry-clear').onclick=()=>{id('entry-query').value='';drawLanding();id('entry-query').focus()};
 id('by-brand').onclick=()=>{brandMode=true;drawLanding()};
@@ -1181,7 +1344,10 @@ window.addEventListener('popstate',e=>{
   return;
  }
  const returning=prev.page==='detail'&&state.page==='results';
- if(returning)change({returned:true,focusKey:prev.product});
+ if(returning){
+  const key=matches(state).some(p=>p.id===prev.product)?prev.product:state.focusKey;
+  change({returned:!!key,focusKey:key});
+ }
  render(returning?'return':'');
  if(state.sheet)revealSheet();
 });
